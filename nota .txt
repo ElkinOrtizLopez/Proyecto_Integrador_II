@@ -1,0 +1,46 @@
+Anterior index
+// index.js (Ejemplo de tu archivo principal)
+const dotenv = require('dotenv');
+const admin = require('firebase-admin');
+const express = require('express');
+
+
+
+// Cargar variables de entorno
+dotenv.config();
+
+// Obtener la ruta del archivo JSON desde las variables de entorno
+const serviceAccount = require(process.env.FIREBASE_SERVICE_ACCOUNT_PATH);
+
+// Inicializar Firebase Admin SDK
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
+
+const app = express();
+app.use(express.json()); // Middleware para parsear JSON en las peticiones
+
+// ** Ahora Firebase está listo para usarse. **
+// Ejemplo de una función de prueba:
+// ** RUTA DE PRUEBA: Responde a la URL raíz (http://localhost:3000/) **
+app.get('/', (req, res) => {
+    // Puedes enviar un mensaje de bienvenida o una estructura HTML básica
+    res.send('<h1>Bienvenido al Backend de Citas Médicas</h1><p>El servidor está funcionando correctamente.</p>');
+});
+app.get('/test-auth', async (req, res) => {
+    try {
+        // Ejemplo: Obtener el primer usuario (solo para probar la conexión)
+        const userList = await admin.auth().listUsers(1);
+        res.status(200).json({ 
+            message: "Conexión con Firebase Admin exitosa. Usuario de ejemplo:", 
+            user: userList.users[0] 
+        });
+    } catch (error) {
+        res.status(500).send("Error al conectar con Firebase: " + error.message);
+    }
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Servidor Express corriendo en http://localhost:${PORT}`);
+});

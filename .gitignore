@@ -1,0 +1,14 @@
+# Ignorar llaves y credenciales sensibles
+firebase-key.json
+
+# Dependencias
+node_modules/
+
+# Archivos de build
+dist/
+build/
+
+# Archivos temporales
+.env
+.DS_Store
+
